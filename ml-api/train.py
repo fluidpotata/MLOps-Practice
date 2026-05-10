@@ -67,7 +67,7 @@ optimizer = optim.Adam(
 # -----------------------------
 # Training
 # -----------------------------
-epochs = 10
+epochs = 50
 
 for epoch in range(epochs):
 
