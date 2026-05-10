@@ -1,0 +1,68 @@
+version: '3.9'
+
+services:
+  frontend:
+    build: ./frontend
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      -api-ml
+
+    restart: unless-stopped
+
+
+  api-ml:
+    build: ./ml-api
+
+
+    depends_on:
+      - redis-ml
+      - db-ml
+
+    environment:
+      REDIS_HOST: redis-ml
+      MYSQL_HOST: db-ml
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DB: ${MYSQL_DATABASE}
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+
+  redis-ml:
+    image: redis:7-alpine
+
+    restart: unless-stopped
+
+    command: >
+      redis-server
+      --appendonly yes
+
+    volumes:
+      - redis_data:/data
+
+
+  db-ml:
+    image: mysql:8
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d
+
+volumes:
+  mysql_data:
+  redis_data:
