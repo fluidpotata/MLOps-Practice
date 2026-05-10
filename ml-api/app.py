@@ -17,6 +17,7 @@ from fastapi import (
     Request,
     Response
 )
+from fastapi.middleware.cors import CORSMiddleware
 
 import torch
 import torch.nn as nn
@@ -45,6 +46,19 @@ class MNISTModel(nn.Module):
 
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+
+    allow_origins=[
+        "http://localhost:3000"
+    ],
+
+    allow_credentials=True,
+
+    allow_methods=["*"],
+
+    allow_headers=["*"],
+)
 
 
 device = torch.device(
