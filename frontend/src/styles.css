@@ -1,4 +1,21 @@
 * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #0f172a;
+
+  color: white;
+}
+
+.container {
+  min-height: 100vh;
+
+  display: flex;
 
   justify-content: center;
 
