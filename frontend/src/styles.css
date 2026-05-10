@@ -1,0 +1,86 @@
+* {
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+
+  max-width: 500px;
+
+  background: #1e293b;
+
+  border-radius: 12px;
+
+  padding: 24px;
+
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+h1 {
+  margin-top: 0;
+
+  text-align: center;
+}
+
+input {
+  width: 100%;
+
+  padding: 12px;
+
+  margin-top: 10px;
+
+  border-radius: 8px;
+
+  border: none;
+}
+
+button {
+  width: 100%;
+
+  padding: 12px;
+
+  margin-top: 16px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  background: #3b82f6;
+
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.result {
+  margin-top: 20px;
+
+  background: #334155;
+
+  padding: 16px;
+
+  border-radius: 8px;
+}
+
+.preview {
+  width: 100%;
+
+  max-height: 300px;
+
+  object-fit: contain;
+
+  margin-top: 15px;
+
+  border-radius: 8px;
+}
